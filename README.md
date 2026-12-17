@@ -42,7 +42,7 @@ Come usarla: recupera prima PIN e PUK (Parte B) e non provare a indovinare il PI
 
 Un percorso in tre livelli per i piccoli studi, che parte da ciò che costa zero, e una parte pensata per casa e famiglia. 18 schede, dai backup al finto blocco del computer, più i primi minuti di un attacco, gli obblighi di legge e le checklist da stampare.
 
-Come usarla: lo studio parte dalla Parte B, il privato dalla Parte E. Se l'attacco è in corso, vai subito alla Parte F: stacca la rete e non spegnere il computer.
+Come usarla: lo studio parte dalla Parte B, il privato dalla Parte E. Se l'attacco è in corso, vai subito alla Parte F: stacca la rete e non spegnere il computer (spegnilo solo se non riesci a scollegarlo).
 
 ## Chi siamo
 

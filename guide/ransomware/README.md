@@ -2,11 +2,11 @@
 
 Come proteggere dal ransomware un piccolo studio professionale e il computer di casa, partendo da ciò che costa zero. E cosa fare, nell'ordine giusto, se succede.
 
-**[Scarica il PDF](ransomNews_guida_ransomware.pdf)** (19 pagine A4, aggiornato al 17 dicembre 2026)
+**[Scarica il PDF](ransomNews_guida_ransomware.pdf)** (20 pagine A4, aggiornato al 17 dicembre 2026)
 
 > **In una riga.** La maggior parte degli attacchi si ferma con una copia dei dati che nessuno può cancellare, la verifica in due passaggi, niente servizi esposti su Internet e qualche buona abitudine. Quasi tutto si può fare gratis.
 
-> **Attacco in corso?** Stacca il cavo di rete e il Wi-Fi, non spegnere il computer, scollega i dischi di backup e chiedi aiuto. Poi segui la Parte F, a pagina 15 del PDF. Contatti utili: [No More Ransom](https://www.nomoreransom.org/it/) per le chiavi gratuite, [Polizia Postale](https://www.commissariatodips.it) per la denuncia, [Garante privacy](https://www.garanteprivacy.it) per la notifica entro 72 ore.
+> **Attacco in corso?** Stacca il cavo di rete e il Wi-Fi, non spegnere il computer (spegnilo solo se non riesci a scollegarlo dalla rete), scollega i dischi di backup e chiedi aiuto. Poi segui la Parte F, a pagina 16 del PDF. Contatti utili: [No More Ransom](https://www.nomoreransom.org/it/) per le chiavi gratuite, [Polizia Postale](https://www.commissariatodips.it) per la denuncia, [Garante privacy](https://www.garanteprivacy.it) per la notifica entro 72 ore.
 
 ## Come usarla
 
@@ -56,6 +56,7 @@ Come proteggere dal ransomware un piccolo studio professionale e il computer di 
 |---|---|---|
 | 17 dicembre 2026 | 17 dicembre 2026 | Prima versione nel repo. |
 | 17 dicembre 2026 | 17 dicembre 2026 | Due avvertenze in più: quando spegnere il computer colpito (Parte F) e la chiave di ripristino del disco cifrato (scheda 06). |
+| 17 dicembre 2026 | 17 dicembre 2026 | Revisione del testo: quando spegnere il computer anche in prima pagina e nella sintesi, chiave di ripristino per i privati (scheda 16), costi del Livello 2, filtro DNS quando il router non lo permette (scheda 07), orari di backup e spegnimento (scheda 13). Le parti F, G e H iniziano su una pagina nuova, pronte da stampare. |
 
 ## Sorgente
 
