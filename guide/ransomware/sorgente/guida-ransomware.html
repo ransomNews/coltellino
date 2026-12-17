@@ -130,7 +130,7 @@ main p,main li{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
 @media print{
   html{zoom:0.85}
   main p,main li{text-align:left;hyphens:manual;-webkit-hyphens:manual}
-  .card,.grid2{margin-bottom:18px}
+  .card,.grid2{margin-bottom:16px}
   .card,.step{break-inside:auto}
   li,.note,.alert,.signal,.oneline,.quote,.card-h{break-inside:avoid}
   .part{display:block;width:fit-content;margin-top:32px}
@@ -449,7 +449,7 @@ main p,main li{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
     <ul>
       <li>Su Windows <b>Microsoft Defender è già incluso</b>: verifica che sia attivo e aggiornato. Non installare un secondo antivirus gratuito insieme a Defender.</li>
       <li>Attiva l'<b>Accesso controllato alle cartelle</b> (<span class="path">Sicurezza di Windows → Protezione da virus e minacce → Protezione ransomware</span>), che impedisce ai programmi non autorizzati di modificare le cartelle protette. All'inizio potrebbe bloccare qualche programma legittimo, come il gestionale: va autorizzato una volta.</li>
-      <li>Attiva la <b>cifratura del disco</b> (BitLocker o FileVault) sui portatili: protegge i dati in caso di furto.</li>
+      <li>Attiva la <b>cifratura del disco</b> (BitLocker o FileVault) sui portatili: protegge i dati in caso di furto. Prima salva la <b>chiave di ripristino</b> lontano dal computer, per esempio stampata: se la perdi, rischi di non poter più aprire i tuoi dati.</li>
     </ul></div>
   <div class="step"><div class="step-t"><span class="badge blue">LIVELLO 2</span>Un EDR al posto del solo antivirus</div>
     <p>Un <b>EDR</b> (Endpoint Detection and Response) non si limita a riconoscere i virus noti: osserva il comportamento dei programmi e blocca le azioni tipiche del ransomware, come la cifratura di molti file in poco tempo, e permette al tecnico di isolare un computer da remoto. Esistono versioni per le piccole aziende (per esempio Microsoft Defender for Business, Sophos, SentinelOne, ESET).</p></div>
@@ -684,7 +684,7 @@ main p,main li{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
   <div class="step"><div class="step-t"><span class="badge red">PASSO 1</span>Isola, non spegnere</div>
     <ol>
       <li><b>Stacca il cavo di rete</b> e <b>disattiva il Wi-Fi</b> del computer colpito.</li>
-      <li><b>Non spegnerlo</b>: in memoria ci sono tracce utili all'analisi e, a volte, alla decifratura.</li>
+      <li><b>Non spegnerlo</b>: in memoria ci sono tracce utili all'analisi e, a volte, alla decifratura. Spegnilo solo se non riesci in nessun modo a scollegarlo dalla rete.</li>
       <li>Se i computer colpiti sono più di uno, scollega il NAS e il router da Internet.</li>
       <li><b>Scollega subito i dischi di backup</b> eventualmente collegati.</li>
     </ol></div>

@@ -55,6 +55,7 @@ Come proteggere dal ransomware un piccolo studio professionale e il computer di 
 | Aggiornata al | Pubblicata | Cosa cambia |
 |---|---|---|
 | 17 dicembre 2026 | 17 dicembre 2026 | Prima versione nel repo. |
+| 17 dicembre 2026 | 17 dicembre 2026 | Due avvertenze in più: quando spegnere il computer colpito (Parte F) e la chiave di ripristino del disco cifrato (scheda 06). |
 
 ## Sorgente
 
