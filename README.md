@@ -14,6 +14,7 @@
 |---|---|---|---|
 | [Truffe WhatsApp](guide/truffe-whatsapp/): come riconoscerle e cosa fare, caso per caso | Chi usa WhatsApp, anche senza competenze tecniche | 15 ottobre 2026 | [PDF](guide/truffe-whatsapp/ransomNews_guida_truffe-whatsapp.pdf) |
 | [PIN della SIM](guide/pin-sim/): perché attivarlo e come farlo, su Android e iPhone | Chi ha uno smartphone, anche senza competenze tecniche | 31 ottobre 2026 | [PDF](guide/pin-sim/ransomNews_guida_pin-sim.pdf) |
+| [Ransomware](guide/ransomware/): come proteggersi, anche a costo zero, e cosa fare se succede | Piccoli studi professionali e chi ha un computer in casa | 17 dicembre 2026 | [PDF](guide/ransomware/ransomNews_guida_ransomware.pdf) |
 
 ### Tool
 
@@ -34,6 +35,14 @@ Come usarla: trova il tuo caso nell'indice e segui i passaggi nell'ordine in cui
 Una scheda per ogni tipo di telefono (Pixel, Samsung, altri Android, iPhone), più il cambio del PIN predefinito e la doppia SIM. Poi cosa cambia dopo l'attivazione e cosa il PIN non copre: i codici via SMS, da sostituire con un'app di autenticazione o le passkey, e il SIM swap.
 
 Come usarla: recupera prima PIN e PUK (Parte B) e non provare a indovinare il PIN, perché hai solo 3 tentativi.
+
+## Ransomware, in una riga
+
+> La maggior parte degli attacchi si ferma con una copia dei dati che nessuno può cancellare, la verifica in due passaggi, niente servizi esposti su Internet e qualche buona abitudine.
+
+Un percorso in tre livelli per i piccoli studi, che parte da ciò che costa zero, e una parte pensata per casa e famiglia. 18 schede, dai backup al finto blocco del computer, più i primi minuti di un attacco, gli obblighi di legge e le checklist da stampare.
+
+Come usarla: lo studio parte dalla Parte B, il privato dalla Parte E. Se l'attacco è in corso, vai subito alla Parte F: stacca la rete e non spegnere il computer.
 
 ## Chi siamo
 

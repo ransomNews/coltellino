@@ -1,0 +1,825 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guida Ransomware per piccoli studi e cittadini · ransomNews</title>
+<meta name="description" content="Un percorso pratico, anche a costo zero, per proteggere un piccolo studio professionale e il computer di casa dal ransomware: difese, abitudini, segnali d'allarme e cosa fare se succede.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --red:#c8202f; --red-soft:#fbeeee; --red-line:#e8a3a9;
+  --blue:#1a6fd8; --green:#0f7a52; --amber-bg:#fdf3e4; --amber:#8a5a00; --amber-line:#e0a24a;
+  --ink:#111; --text:#2b2b33; --muted:#6d6d7a; --line:#d8d8e0; --panel:#f0f0f4; --step:#f4f4f8; --bg:#fff;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Poppins',Helvetica,Arial,sans-serif;font-size:16px;line-height:1.6}
+a{color:var(--red)}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px}
+
+/* Header */
+.topbar{background:var(--panel)}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none}
+.brand b{font-size:26px;font-weight:700;color:var(--ink);letter-spacing:-.3px}
+.brand b span{color:var(--red)}
+.brand .sep{width:1px;height:26px;background:#c9c9d2}
+.brand svg{width:22px;height:22px;fill:#777}
+.tag{font-size:13px;font-weight:700;color:#888;letter-spacing:.5px}
+.stripe{height:18px;background:linear-gradient(90deg,#a3161f,var(--red));clip-path:polygon(0 0,100% 0,100% 30%,0 100%)}
+
+/* Hero */
+.hero{margin:32px 0 28px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:28px;display:flex;gap:28px;align-items:center}
+.hero img{width:128px;height:118px;object-fit:contain;background:#fff;border-radius:6px;flex-shrink:0}
+.hero h1{margin:0;font-size:46px;line-height:1.1;font-weight:800;color:var(--ink);letter-spacing:-.5px}
+.hero h1 span{color:var(--red)}
+.hero .collab{margin:8px 0 10px;color:#555;font-size:18px}
+.hero p{margin:0;color:#555;font-size:18px}
+
+/* Boxes */
+.oneline{background:var(--red-soft);border:1px solid var(--red-line);border-radius:12px;padding:20px 24px;margin:0 0 28px}
+.kicker{font-size:13px;font-weight:700;letter-spacing:2px;color:var(--red);text-transform:uppercase;margin:0 0 6px}
+.oneline p{margin:0;font-size:20px;font-weight:700;color:var(--ink);line-height:1.45}
+.alert{border:2px solid var(--red);border-radius:12px;padding:20px 24px;margin:0 0 14px}
+.alert p{margin:0}
+.box{border:1px solid var(--line);border-radius:12px;padding:20px 24px;margin:0 0 28px}
+.box h3{margin:0 0 8px;font-size:17px;color:var(--ink)}
+.path{display:inline-block;font-size:.85em;background:#f3f3f6;border:1px solid #d5d5dd;border-radius:6px;padding:1px 8px;color:#333;white-space:normal}
+.code{display:inline-block;font-weight:700;color:var(--green);background:#eef8f3;border:1px solid #cfe9dc;border-radius:6px;padding:1px 9px;font-family:Menlo,Consolas,"Courier New",monospace}
+ol,ul{margin:6px 0;padding-left:26px}
+li{margin:3px 0}
+ol li::marker{color:var(--blue);font-weight:700}
+ul li::marker{color:var(--red)}
+
+/* Index */
+.idx-part{font-weight:700;font-size:14px;letter-spacing:.3px;color:var(--ink);margin:16px 0 8px}
+.idx-part a{color:var(--ink);text-decoration:none}
+.idx-part a:hover{color:var(--red)}
+.idx-grid{display:grid;grid-template-columns:1fr 1fr;gap:4px 24px;margin:0 0 6px}
+.idx-grid a{display:flex;gap:10px;text-decoration:none;color:var(--text);padding:4px 0;border-bottom:1px dashed #e4e4ea}
+.idx-grid a:hover{color:var(--red)}
+.idx-grid a b{color:var(--blue);min-width:22px}
+
+/* Sections */
+.part{font-size:14px;font-weight:700;letter-spacing:.5px;color:var(--red);margin:44px 0 0;padding-bottom:4px;border-bottom:3px solid var(--red);display:inline-block}
+h2{font-size:30px;margin:8px 0 2px;color:var(--ink);line-height:1.25}
+.sub{color:var(--muted);margin:0 0 20px}
+h3.lbl{font-size:16px;margin:24px 0 10px;color:var(--ink)}
+
+.signals{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 20px}
+.signal{border:1px solid var(--line);border-left:4px solid var(--red);border-radius:10px;padding:12px 14px}
+.signal b{display:block;font-size:13px;letter-spacing:1px;color:var(--red)}
+.signal span{font-size:14px}
+
+/* Cards */
+.card{border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:0 0 20px;scroll-margin-top:16px}
+.card-h{display:flex;align-items:baseline;gap:10px;padding-bottom:10px;border-bottom:2px solid #d0d0da;margin-bottom:14px}
+.card-h .n{color:var(--blue);font-weight:700;font-size:15px}
+.card-h h3{margin:0;font-size:20px;color:var(--ink);line-height:1.3;flex:1}
+.card-h .rn{font-size:13px;font-weight:700;color:#555;white-space:nowrap}
+.card-h .rn span{color:#d9626d}
+.badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.5px;color:#fff;border-radius:5px;padding:2px 8px;vertical-align:middle;white-space:nowrap}
+.badge.red{background:var(--red)}.badge.blue{background:var(--blue)}.badge.green{background:var(--green)}
+.h-sm{font-size:12px;font-weight:700;letter-spacing:1.5px;color:var(--muted);margin:14px 0 4px}
+.h-sm.green{color:var(--green)}
+.card p{margin:0 0 8px}
+.step{background:var(--step);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:10px 0}
+.step-t{font-weight:700;color:var(--ink);margin:0 0 4px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.note{background:var(--amber-bg);border-left:4px solid var(--amber-line);color:var(--amber);padding:12px 14px;border-radius:4px;margin:12px 0}
+.note b{color:#111}
+.quote{border:1px dashed #c8c8d2;background:#fff;border-radius:8px;padding:12px 14px;margin:8px 0;font-size:15px}
+.src{font-size:13px;color:var(--muted);border-top:1px solid #e4e4ea;padding-top:10px;margin-top:14px}
+em{color:#555}
+
+/* Part C / D */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:0 0 20px}
+.grid2 .box{margin:0}
+.box h4,.box h3.t4{margin:0 0 6px;font-size:16px;color:var(--ink)}
+.box h2.t3{margin:0 0 8px;font-size:17px;line-height:1.6}
+
+footer{border-top:1px solid var(--line);margin:28px 0 40px;padding-top:16px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:14px;color:var(--muted)}
+footer .l span{margin:0 8px;color:#ccc}
+footer .l a{color:#333;text-decoration:none}
+
+.top{position:fixed;right:16px;bottom:16px;width:44px;height:44px;border-radius:50%;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:20px;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+
+@media (max-width:700px){
+  .hero{flex-direction:column;text-align:center;padding:22px}
+  .hero h1{font-size:34px}
+  .hero .collab,.hero p{font-size:16px}
+  .idx-grid,.grid2{grid-template-columns:1fr}
+  .signals{grid-template-columns:1fr 1fr}
+  .card{padding:16px}
+  .card-h{flex-wrap:wrap}
+  .card-h .rn{display:none}
+  h2{font-size:24px}
+  .tag{font-size:11px}
+  .brand b{font-size:22px}
+}
+main p,main li{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.signal span,.idx-grid a,.card-h h3,.hero p{text-align:left}
+@media print{.top{display:none}}
+
+/* Stampa: A4 alla stessa scala delle altre guide. Le schede scorrono da una pagina all'altra;
+   non si spezzano i singoli punti, i riquadri piccoli, i passi d'emergenza e le intestazioni
+   delle schede. Niente sillabazione: nel PDF spezza le parole, per la ricerca e per i lettori di schermo. */
+@page{size:A4}
+@media print{
+  html{zoom:0.85}
+  main p,main li{text-align:left;hyphens:manual;-webkit-hyphens:manual}
+  .card,.grid2{margin-bottom:18px}
+  .card,.step{break-inside:auto}
+  li,.note,.alert,.signal,.oneline,.quote,.card-h{break-inside:avoid}
+  .part{display:block;width:fit-content;margin-top:32px}
+  li:last-child{break-before:avoid}
+  .emergenza .step{break-inside:avoid}
+  h2,h3,h4,.kicker,.step-t,.h-sm,.card-h,.part,.sub{break-after:avoid}
+  section[aria-label="Indice"],.signals{break-inside:avoid}
+  footer{break-before:avoid}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="https://ransomnews.online">
+      <b>ransom<span>News</span></b><i class="sep"></i>
+      <svg viewBox="0 0 24 24" aria-label="Home"><path d="M12 3 2 12h3v8h5v-6h4v6h5v-8h3z"/></svg>
+    </a>
+    <div class="tag">GUIDA · DICEMBRE 2026</div>
+  </div>
+</header>
+<div class="stripe"></div>
+
+<main class="wrap" id="top">
+
+<section class="hero">
+  <img src="data:image/jpeg;base64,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" alt="Logo ransomNews">
+  <div>
+    <h1>GUIDA <span>RANSOMWARE</span> PER STUDI E CITTADINI</h1>
+    <p>Un percorso pratico per proteggere un piccolo studio professionale e il computer di casa dal ransomware. Si parte da ciò che costa zero, e si sale solo quando il budget lo permette.</p>
+  </div>
+</section>
+
+<div class="oneline">
+  <div class="kicker">In una riga</div>
+  <p>Non serve un grande budget: la maggior parte degli attacchi si ferma con una copia dei dati che nessuno può cancellare, la verifica in due passaggi, niente servizi esposti su Internet e qualche buona abitudine. Quasi tutto si può fare gratis.</p>
+</div>
+
+<div class="alert">
+  <div class="kicker">Attenzione · Attacco in corso?</div>
+  <p>Se vedi file con nomi strani, una richiesta di riscatto sullo schermo o un file tipo <b>README</b> o <b>HOW_TO_DECRYPT</b> nelle cartelle, vai subito alla <a href="#parte-f"><b>Parte F</b></a>: <b>stacca il cavo di rete e il Wi-Fi, non spegnere il computer</b> e chiedi aiuto. Se invece il browser mostra un avviso a tutto schermo con un numero da chiamare, è quasi sempre una truffa: leggi la scheda <a href="#s18"><b>#18</b></a>.</p>
+</div>
+
+<div class="box">
+  <h2 class="t3">Come usare questa guida</h2>
+  <div class="grid2" style="margin:8px 0 0">
+    <div><h3 class="t4">Hai uno studio o una piccola attività</h3>
+      <ol>
+        <li>Leggi la <a href="#parte-a"><b>Parte A</b></a>: da dove entra il ransomware.</li>
+        <li>Segui il <a href="#parte-b"><b>percorso della Parte B</b></a>, un livello alla volta, partendo da quello a costo zero.</li>
+        <li>Per ogni passo, i dettagli sono nelle schede della <a href="#parte-c"><b>Parte C</b></a>.</li>
+        <li>Condividi la <a href="#parte-d"><b>Parte D</b></a> con tutto lo studio.</li>
+        <li>Stampa la <a href="#parte-f"><b>Parte F</b></a> e la <a href="#parte-g"><b>Parte G</b></a>.</li>
+      </ol></div>
+    <div><h3 class="t4">Sei un privato cittadino</h3>
+      <ol>
+        <li>Leggi la <a href="#parte-a"><b>Parte A</b></a>: vale anche per te.</li>
+        <li>Vai alla <a href="#parte-e"><b>Parte E</b></a>, pensata per casa e famiglia.</li>
+        <li>Leggi la <a href="#parte-d"><b>Parte D</b></a>: le truffe via email e telefono sono le stesse.</li>
+        <li>Tieni a mente la <a href="#parte-f"><b>Parte F</b></a>, nel caso succeda.</li>
+        <li>Usa la checklist per i privati nella <a href="#parte-h"><b>Parte H</b></a>.</li>
+      </ol></div>
+  </div>
+</div>
+
+<!-- INDICE -->
+<section class="box" aria-label="Indice">
+  <h2 class="t3">Indice</h2>
+  <div class="idx-part"><a href="#parte-a">PARTE A · COS'È IL RANSOMWARE E DA DOVE ENTRA</a></div>
+  <div class="idx-part"><a href="#parte-b">PARTE B · IL PERCORSO PER CHI HA POCHE RISORSE</a></div>
+  <div class="idx-part"><a href="#parte-c">PARTE C · LE DIFESE DELLO STUDIO, SCHEDA PER SCHEDA</a></div>
+  <div class="idx-grid">
+    <a href="#s01"><b>01</b>Backup che sopravvivono all'attacco</a>
+    <a href="#s02"><b>02</b>Niente esposto su Internet</a>
+    <a href="#s03"><b>03</b>Verifica in due passaggi e password</a>
+    <a href="#s04"><b>04</b>Posta e dominio dello studio</a>
+    <a href="#s05"><b>05</b>Aggiornamenti e sistemi vecchi</a>
+    <a href="#s06"><b>06</b>Protezione dei computer</a>
+    <a href="#s07"><b>07</b>Rete e accessi</a>
+    <a href="#s08"><b>08</b>Computer e telefoni personali</a>
+    <a href="#s09"><b>09</b>Fornitori e accessi remoti</a>
+  </div>
+  <div class="idx-part"><a href="#parte-d">PARTE D · CONSIGLI PRATICI PER TUTTI I GIORNI</a></div>
+  <div class="idx-grid">
+    <a href="#s10"><b>10</b>Allegati email</a>
+    <a href="#s11"><b>11</b>Link, mittenti, PEC e IBAN</a>
+    <a href="#s12"><b>12</b>Software, chiavette e telefonate</a>
+    <a href="#s13"><b>13</b>Abitudini d'ufficio e di casa</a>
+  </div>
+  <div class="idx-part"><a href="#parte-e">PARTE E · PER IL CITTADINO: CASA E FAMIGLIA</a></div>
+  <div class="idx-grid">
+    <a href="#s14"><b>14</b>Il backup di casa</a>
+    <a href="#s15"><b>15</b>Account e password</a>
+    <a href="#s16"><b>16</b>Computer e telefono</a>
+    <a href="#s17"><b>17</b>Router, rete di casa e famiglia</a>
+    <a href="#s18"><b>18</b>Il finto blocco del computer</a>
+  </div>
+  <div class="idx-part"><a href="#parte-f">PARTE F · SEGNALI D'ALLARME E PRIMI MINUTI</a></div>
+  <div class="idx-part"><a href="#parte-g">PARTE G · IL PIANO PER IL GIORNO PEGGIORE E GLI OBBLIGHI</a></div>
+  <div class="idx-part"><a href="#parte-h">PARTE H · LE CHECKLIST</a></div>
+</section>
+
+<!-- PARTE A -->
+<div class="part" id="parte-a">PARTE A</div>
+<h2>Cos'è il ransomware e da dove entra</h2>
+<p class="sub">Non è un virus che arriva per caso: è un'estorsione organizzata.</p>
+
+<p>Il ransomware è un programma che <b>cifra i file</b> dei computer, del server e dei dischi collegati (documenti, archivio clienti, gestionale, foto di famiglia, backup raggiungibili) e li rende illeggibili. Per riaverli i criminali chiedono un riscatto. Contro le aziende e gli studi, quasi sempre, prima di cifrare <b>copiano i dati</b> e minacciano di pubblicarli sul loro sito se la vittima non paga: è la <b>doppia estorsione</b>. Per uno studio che custodisce dati fiscali, sanitari o legali dei clienti, la pubblicazione può fare più danni del blocco stesso.</p>
+
+<p>I privati sono colpiti meno spesso dal ransomware "vero", ma sono il bersaglio principale delle sue anticamere: <b>furto di password</b>, email e messaggi truffa, falsi avvisi di blocco del computer. Ed è spesso dal computer di casa, usato anche per lavoro, che i criminali arrivano allo studio o all'azienda.</p>
+
+<h3 class="lbl">Le porte d'ingresso più comuni</h3>
+<div class="signals">
+  <div class="signal"><b>CREDENZIALI</b><span>Password rubate o riutilizzate per posta, VPN o accesso remoto, senza verifica in due passaggi.</span></div>
+  <div class="signal"><b>DESKTOP REMOTO</b><span>RDP o programmi di controllo remoto raggiungibili da Internet.</span></div>
+  <div class="signal"><b>NAS ESPOSTI</b><span>Archivi di rete accessibili dall'esterno e non aggiornati.</span></div>
+  <div class="signal"><b>PHISHING</b><span>Allegati e link in email false: fatture, corrieri, PEC, avvisi.</span></div>
+  <div class="signal"><b>SOFTWARE FALSO</b><span>Programmi scaricati da annunci o siti non ufficiali, software e giochi craccati.</span></div>
+  <div class="signal"><b>FORNITORI</b><span>Accessi remoti del tecnico o del gestionale non protetti.</span></div>
+</div>
+
+<h3 class="lbl">Lo scenario da evitare</h3>
+<div class="step"><div class="step-t"><span class="badge red">SENZA DIFESE</span>Come va un attacco tipico</div>
+  <ol>
+    <li>Un collaboratore apre l'allegato di una finta fattura, oppure i criminali entrano con una password trapelata.</li>
+    <li>Per giorni o settimane esplorano la rete in silenzio, cercano il server, il NAS e i backup.</li>
+    <li>Copiano i dati dei clienti sui loro server.</li>
+    <li>Di notte o nel fine settimana cancellano i backup raggiungibili e cifrano tutto.</li>
+    <li>Il lunedì mattina lo studio è fermo e sul loro sito compare il nome dello studio, con il conto alla rovescia.</li>
+  </ol></div>
+<div class="step"><div class="step-t"><span class="badge green">CON LE DIFESE</span>Cosa succede invece</div>
+  <ol>
+    <li>La verifica in due passaggi blocca l'accesso con la password rubata.</li>
+    <li>Se qualcosa passa, la protezione del computer riconosce il comportamento sospetto e lo ferma.</li>
+    <li>Nel caso peggiore, la copia di backup offline è intatta: si ripristinano i dati in ore o giorni, non in settimane, e non si tratta con nessuno.</li>
+  </ol></div>
+
+<div class="note"><b>"Siamo troppo piccoli per interessare a qualcuno."</b> È l'errore più comune. Gran parte degli attacchi è automatizzata: i criminali cercano sistemi vulnerabili, non nomi famosi. Uno studio di tre persone con un NAS esposto è un bersaglio ideale proprio perché nessuno lo sorveglia.</div>
+
+<!-- PARTE B -->
+<div class="part" id="parte-b">PARTE B</div>
+<h2>Il percorso per chi ha poche risorse</h2>
+<p class="sub">Tre livelli, da fare in ordine. Il primo costa zero e da solo copre gran parte del rischio. Non passare al livello successivo finché il precedente non è completo.</p>
+
+<div class="card">
+  <div class="card-h"><span class="badge green">LIVELLO 1</span><h3>Costo zero: da fare questa settimana</h3><span class="rn">ransom<span>News</span></span></div>
+  <p>Servono solo tempo e, per alcuni punti, un'ora del tecnico o di una persona pratica di computer.</p>
+  <ol>
+    <li><b>Verifica in due passaggi sulla posta</b> di tutti, con un'app di autenticazione gratuita. Se usate Microsoft 365, attivate le <b>impostazioni predefinite per la sicurezza</b> (Security defaults), incluse senza costi aggiuntivi (<a href="#s03">#03</a>, <a href="#s04">#04</a>).</li>
+    <li><b>Chiudere</b> Desktop Remoto, accesso esterno al NAS e porte aperte sul router; disattivare UPnP (<a href="#s02">#02</a>).</li>
+    <li><b>Aggiornamenti automatici</b> su computer, browser, Office e telefoni. Controllare quali computer usano sistemi non più aggiornati (<a href="#s05">#05</a>).</li>
+    <li><b>Microsoft Defender</b>, già incluso in Windows, acceso e aggiornato su ogni computer, con l'Accesso controllato alle cartelle (<a href="#s06">#06</a>).</li>
+    <li><b>Account utente standard</b> per il lavoro quotidiano e un account amministratore separato (<a href="#s06">#06</a>).</li>
+    <li><b>Un primo backup</b> con quello che avete già: un disco esterno, collegato solo durante la copia e poi staccato (<a href="#s01">#01</a>).</li>
+    <li><b>Wi-Fi ospiti</b> separata e password del router cambiata (<a href="#s07">#07</a>).</li>
+    <li><b>Filtro DNS gratuito</b> sul router, come Quad9 (<span class="code">9.9.9.9</span>), che blocca molti siti malevoli noti per tutti i dispositivi della rete (<a href="#s07">#07</a>).</li>
+    <li><b>Password manager</b> gratuito per sostituire file Excel e post-it (<a href="#s03">#03</a>).</li>
+    <li><b>Mezz'ora di formazione</b> per tutto lo studio sulla <a href="#parte-d">Parte D</a>, e il <b>piano per il giorno peggiore</b> stampato (<a href="#parte-g">Parte G</a>).</li>
+  </ol>
+</div>
+
+<div class="card">
+  <div class="card-h"><span class="badge blue">LIVELLO 2</span><h3>Spesa contenuta: nei prossimi mesi</h3><span class="rn">ransom<span>News</span></span></div>
+  <p>Una spesa annua paragonabile a quella di una stampante, molto inferiore al costo di una sola settimana di studio fermo.</p>
+  <ol>
+    <li><b>Due dischi esterni a rotazione</b> per il backup offline, uno sempre fuori dallo studio (<a href="#s01">#01</a>).</li>
+    <li><b>Backup in cloud con versioning e blocco della cancellazione</b> (immutabilità), per avere sempre una copia fuori sede senza dipendere da qualcuno che porta a casa il disco (<a href="#s01">#01</a>).</li>
+    <li><b>Un EDR</b> al posto del solo antivirus: per pochi computer costa pochi euro al mese per dispositivo. Alcuni pacchetti di Microsoft 365 per le aziende lo includono (<a href="#s06">#06</a>).</li>
+    <li><b>Password manager condiviso</b> per lo studio, in versione a pagamento per le aziende (<a href="#s03">#03</a>).</li>
+    <li><b>Sostituzione dei computer</b> con sistemi non più aggiornabili, a partire da quelli che accedono a posta, gestionale e banca (<a href="#s05">#05</a>).</li>
+    <li><b>Protezione del dominio email</b> con SPF, DKIM e DMARC, se lo studio ha un suo dominio (<a href="#s04">#04</a>).</li>
+  </ol>
+</div>
+
+<div class="card">
+  <div class="card-h"><span class="badge red">LIVELLO 3</span><h3>Con il tecnico: quando il budget lo permette</h3><span class="rn">ransom<span>News</span></span></div>
+  <ol>
+    <li><b>VPN con verifica in due passaggi</b> per il lavoro da remoto, o un firewall gestito al posto del router dell'operatore (<a href="#s02">#02</a>).</li>
+    <li><b>NAS con snapshot protetti</b> e un test di ripristino completo ogni tre mesi (<a href="#s01">#01</a>).</li>
+    <li><b>Reti separate</b> per ufficio, ospiti, stampanti e dispositivi "smart" (<a href="#s07">#07</a>).</li>
+    <li><b>Revisione scritta degli accessi</b> di fornitori e software house (<a href="#s09">#09</a>).</li>
+    <li>Valutazione di una <b>assicurazione cyber</b> (<a href="#parte-g">Parte G</a>).</li>
+  </ol>
+</div>
+
+<div class="box">
+  <h3>Strumenti gratuiti o già inclusi</h3>
+  <p>Molto di ciò che serve è già disponibile senza spendere. Gli strumenti indicati sono esempi, non sponsorizzazioni: scaricali sempre dal sito o dallo store ufficiale.</p>
+  <div class="grid2" style="margin:10px 0 0">
+    <div><h4>Già nel sistema</h4><ul>
+      <li><b>Microsoft Defender</b> e Accesso controllato alle cartelle (Windows).</li>
+      <li><b>Cronologia file</b> su Windows, <b>Time Machine</b> su Mac.</li>
+      <li><b>BitLocker</b> (Windows Pro) e <b>FileVault</b> (Mac) per cifrare i portatili.</li>
+      <li><b>Security defaults</b> di Microsoft 365 e la verifica in due passaggi di Google Workspace.</li></ul></div>
+    <div><h4>Gratuiti</h4><ul>
+      <li><b>App di autenticazione:</b> Microsoft Authenticator, Google Authenticator, Proton Authenticator.</li>
+      <li><b>Password manager:</b> Bitwarden e Proton Pass offrono versioni gratuite per uso personale.</li>
+      <li><b>Filtro DNS:</b> Quad9 (<span class="code">9.9.9.9</span>).</li>
+      <li><b>Have I Been Pwned</b> (<a href="https://haveibeenpwned.com" target="_blank" rel="noopener">haveibeenpwned.com</a>), per sapere se un tuo indirizzo email compare in fughe di dati.</li>
+      <li><b>No More Ransom</b> (<a href="https://www.nomoreransom.org/it/" target="_blank" rel="noopener">nomoreransom.org</a>), strumenti gratuiti di decifratura (<a href="#parte-f">Parte F</a>).</li></ul></div>
+  </div>
+</div>
+
+<!-- PARTE C -->
+<div class="part" id="parte-c">PARTE C</div>
+<h2>Le difese dello studio, scheda per scheda</h2>
+<p class="sub">Da applicare insieme al tecnico o al fornitore IT. Ogni scheda indica cosa si può fare gratis e cosa richiede una spesa.</p>
+
+<!-- 01 -->
+<article class="card" id="s01">
+  <div class="card-h"><span class="n">#01</span><span class="badge red">PRIORITÀ</span><h3>Backup che sopravvivono all'attacco</h3><span class="rn">ransom<span>News</span></span></div>
+  <p>Il backup è l'unica difesa che funziona <b>anche quando tutte le altre hanno fallito</b>. Ma i gruppi ransomware lo sanno: cercano e cancellano per primi i backup che riescono a raggiungere.</p>
+  <div class="step"><div class="step-t"><span class="badge blue">REGOLA</span>3-2-1</div>
+    <ol>
+      <li><b>3 copie</b> dei dati: l'originale più due backup.</li>
+      <li>Su <b>2 supporti diversi</b>, per esempio NAS e disco esterno, oppure NAS e cloud.</li>
+      <li><b>1 copia fuori sede</b>, per resistere anche a furto, incendio o allagamento.</li>
+    </ol></div>
+  <div class="step"><div class="step-t"><span class="badge blue">FONDAMENTALE</span>Almeno una copia irraggiungibile</div>
+    <ul>
+      <li><b>Offline:</b> un disco USB collegato solo durante il backup e poi staccato e conservato altrove. Meglio due dischi a rotazione.</li>
+      <li><b>Immutabile:</b> un servizio cloud o un NAS con versioning e blocco della cancellazione per un certo numero di giorni (spesso chiamato "immutabilità" o "snapshot protetti"). Nemmeno chi ha la password può cancellarli prima della scadenza.</li>
+      <li>Le credenziali del sistema di backup devono essere <b>diverse</b> da quelle dei computer e dell'account amministratore di Windows.</li>
+    </ul></div>
+  <div class="step"><div class="step-t"><span class="badge blue">VERIFICA</span>Prova il ripristino</div>
+    <ol>
+      <li>Almeno ogni tre mesi, ripristina una cartella o un intero computer su una macchina di prova.</li>
+      <li>Misura quanto tempo serve: è il tempo in cui lo studio resterà fermo.</li>
+      <li>Includi il database del gestionale e la posta, non solo i documenti.</li>
+    </ol></div>
+  <div class="grid2">
+    <div class="box"><h4>Gratis</h4><ul><li>Cronologia file su Windows, Time Machine su Mac, verso un disco esterno che hai già.</li><li>Il software di backup incluso nel NAS, se c'è.</li></ul></div>
+    <div class="box"><h4>Con una piccola spesa</h4><ul><li>Un secondo disco per la rotazione.</li><li>Un servizio di backup in cloud con versioning e immutabilità.</li></ul></div>
+  </div>
+  <div class="note"><b>La sincronizzazione non è un backup.</b> OneDrive, Google Drive o Dropbox copiano anche i file cifrati, sovrascrivendo quelli buoni. Il versioning aiuta, ma non sostituisce una copia separata e protetta.</div>
+</article>
+
+<!-- 02 -->
+<article class="card" id="s02">
+  <div class="card-h"><span class="n">#02</span><span class="badge red">PRIORITÀ</span><h3>Niente esposto su Internet</h3><span class="rn">ransom<span>News</span></span></div>
+  <p>Ogni servizio raggiungibile da Internet viene scansionato di continuo, in automatico. Se ha una vulnerabilità o una password debole, prima o poi qualcuno entra. Chiudere costa zero.</p>
+  <div class="step"><div class="step-t"><span class="badge blue">PASSO 1</span>Chiudi il Desktop Remoto</div>
+    <ul>
+      <li><b>Mai RDP (Desktop Remoto di Windows) aperto verso Internet</b>, nemmeno su una porta diversa dalla 3389.</li>
+      <li>Per lavorare da casa usa una <b>VPN con verifica in due passaggi</b>, oppure una soluzione di accesso remoto gestita dal tuo tecnico.</li>
+    </ul></div>
+  <div class="step"><div class="step-t"><span class="badge blue">PASSO 2</span>Metti al sicuro il NAS</div>
+    <ul>
+      <li>Disattiva l'accesso dall'esterno se non è indispensabile: servizi come <b>QuickConnect</b> (Synology) o <b>myQNAPcloud</b> (QNAP), UPnP e port forwarding.</li>
+      <li>Aggiorna il sistema operativo del NAS e disattiva l'account "admin" predefinito.</li>
+      <li>Campagne come Deadbolt e Qlocker hanno cifrato migliaia di NAS esposti, anche di piccoli uffici.</li>
+    </ul></div>
+  <div class="step"><div class="step-t"><span class="badge blue">PASSO 3</span>Controlla il router</div>
+    <ul>
+      <li>Fatti mostrare dal tecnico le <b>porte aperte</b> verso l'esterno: ognuna deve avere un motivo preciso.</li>
+      <li>Disattiva <b>UPnP</b> e la gestione remota del router.</li>
+      <li>Cambia la password di amministrazione predefinita e aggiorna il firmware.</li>
+    </ul></div>
+</article>
+
+<!-- 03 -->
+<article class="card" id="s03">
+  <div class="card-h"><span class="n">#03</span><span class="badge red">PRIORITÀ</span><h3>Verifica in due passaggi e password</h3><span class="rn">ransom<span>News</span></span></div>
+  <p>Una password da sola non basta più: ogni giorno vengono rubate migliaia di credenziali con malware e falsi siti di accesso. La verifica in due passaggi rende inutile la password rubata, ed è gratuita.</p>
+  <div class="step"><div class="step-t"><span class="badge blue">ORDINE</span>Dove attivarla, per prima cosa</div>
+    <ol>
+      <li><b>Posta elettronica</b> (Microsoft 365, Google Workspace, posta del provider) per tutti gli utenti dello studio.</li>
+      <li><b>VPN e accessi remoti</b>.</li>
+      <li><b>Gestionali in cloud</b>, home banking, portali fiscali, pannello del dominio e dell'hosting.</li>
+      <li>Account dei <b>social</b> e del sito dello studio.</li>
+    </ol></div>
+  <div class="step"><div class="step-t"><span class="badge green">METODO</span>Quale usare</div>
+    <ul>
+      <li>Preferisci <b>app di autenticazione</b> (Microsoft Authenticator, Google Authenticator, Proton Authenticator) o <b>passkey</b> ai codici via SMS.</li>
+      <li>Salva i <b>codici di recupero</b> in un posto sicuro, separato dal computer.</li>
+    </ul></div>
+  <div class="step"><div class="step-t"><span class="badge green">DA FARE</span>Password manager</div>
+    <ul>
+      <li>Una password <b>diversa per ogni servizio</b>: se ne trapela una, le altre restano al sicuro.</li>
+      <li>Per iniziare bastano le versioni gratuite (per esempio Bitwarden o Proton Pass). Per condividere le credenziali dello studio tra più persone serve di solito un piano a pagamento per le aziende, comunque economico.</li>
+      <li>Controlla su <a href="https://haveibeenpwned.com" target="_blank" rel="noopener">haveibeenpwned.com</a> se gli indirizzi dello studio compaiono in fughe di dati e cambia le password di quegli account.</li>
+    </ul></div>
+</article>
+
+<!-- 04 -->
+<article class="card" id="s04">
+  <div class="card-h"><span class="n">#04</span><span class="badge blue">TECNICO</span><h3>Posta e dominio dello studio</h3><span class="rn">ransom<span>News</span></span></div>
+  <p>La casella di posta è la chiave dello studio: da lì si reimpostano tutte le altre password, ed è da lì che partono le truffe ai clienti se qualcuno ci entra.</p>
+  <ul>
+    <li><b>Microsoft 365:</b> attiva le <b>impostazioni predefinite per la sicurezza</b> (Security defaults), che rendono obbligatoria la verifica in due passaggi e bloccano i vecchi metodi di accesso meno sicuri. Sono incluse senza costi aggiuntivi.</li>
+    <li><b>Google Workspace:</b> rendi obbligatoria la verifica in due passaggi per tutti gli utenti dalla console di amministrazione.</li>
+    <li>Controlla ogni tanto le <b>regole di inoltro</b> e i filtri delle caselle: chi entra in una casella spesso crea una regola che inoltra o nasconde le email.</li>
+    <li>Se lo studio ha un <b>dominio proprio</b> (per esempio <span class="code">@studiorossi.it</span>), chiedi al tecnico o al provider di configurare <b>SPF, DKIM e DMARC</b>: rendono molto più difficile inviare email false a nome dello studio ai tuoi clienti.</li>
+    <li>Evita di gestire la posta dello studio da <b>caselle gratuite personali</b>: hanno meno controlli e nessun amministratore.</li>
+  </ul>
+</article>
+
+<!-- 05 -->
+<article class="card" id="s05">
+  <div class="card-h"><span class="n">#05</span><span class="badge blue">TECNICO</span><h3>Aggiornamenti e sistemi vecchi</h3><span class="rn">ransom<span>News</span></span></div>
+  <ul>
+    <li>Attiva gli <b>aggiornamenti automatici</b> di Windows e macOS, del browser, di Office e del lettore PDF.</li>
+    <li>Non dimenticare il <b>firmware</b> di router, NAS, firewall e VPN: sono gli apparati più trascurati e tra i più sfruttati dagli attacchi.</li>
+    <li>Tieni anche <b>Windows 11</b> alla versione più recente: le versioni precedenti perdono il supporto dopo un certo periodo, per esempio la 24H2 lo ha perso a ottobre 2026.</li>
+    <li>Chiedi al fornitore del gestionale quali versioni di sistema supporta, così da non restare bloccato su sistemi obsoleti.</li>
+  </ul>
+  <div class="step"><div class="step-t"><span class="badge red">ATTENZIONE</span>Windows 10</div>
+    <p>Il supporto ordinario di Windows 10 è finito il 14 ottobre 2025. Da allora ricevono le correzioni di sicurezza solo i computer iscritti al programma <b>ESU</b> (aggiornamenti di sicurezza estesi). Per i <b>dispositivi personali</b> Microsoft ha prorogato il programma fino a <b>ottobre 2027</b>, e nello Spazio economico europeo l'iscrizione è gratuita se si resta connessi al computer con un account Microsoft. Il programma per i privati però <b>non vale per l'uso commerciale</b>, e non viene proposto sui computer gestiti centralmente (dominio, Microsoft Entra, MDM): per i computer dello studio esiste un ESU a pagamento per le aziende. In ogni caso è una proroga, non una soluzione: <b>pianifica la sostituzione</b> o il passaggio a Windows 11.</p></div>
+</article>
+
+<!-- 06 -->
+<article class="card" id="s06">
+  <div class="card-h"><span class="n">#06</span><span class="badge blue">TECNICO</span><h3>Protezione dei computer</h3><span class="rn">ransom<span>News</span></span></div>
+  <div class="step"><div class="step-t"><span class="badge green">GRATIS</span>Microsoft Defender, configurato bene</div>
+    <ul>
+      <li>Su Windows <b>Microsoft Defender è già incluso</b>: verifica che sia attivo e aggiornato. Non installare un secondo antivirus gratuito insieme a Defender.</li>
+      <li>Attiva l'<b>Accesso controllato alle cartelle</b> (<span class="path">Sicurezza di Windows → Protezione da virus e minacce → Protezione ransomware</span>), che impedisce ai programmi non autorizzati di modificare le cartelle protette. All'inizio potrebbe bloccare qualche programma legittimo, come il gestionale: va autorizzato una volta.</li>
+      <li>Attiva la <b>cifratura del disco</b> (BitLocker o FileVault) sui portatili: protegge i dati in caso di furto.</li>
+    </ul></div>
+  <div class="step"><div class="step-t"><span class="badge blue">LIVELLO 2</span>Un EDR al posto del solo antivirus</div>
+    <p>Un <b>EDR</b> (Endpoint Detection and Response) non si limita a riconoscere i virus noti: osserva il comportamento dei programmi e blocca le azioni tipiche del ransomware, come la cifratura di molti file in poco tempo, e permette al tecnico di isolare un computer da remoto. Esistono versioni per le piccole aziende (per esempio Microsoft Defender for Business, Sophos, SentinelOne, ESET).</p></div>
+  <div class="step"><div class="step-t"><span class="badge green">GRATIS</span>Niente lavoro con account amministratore</div>
+    <ul>
+      <li>Ognuno usa un account <b>utente standard</b> per il lavoro di tutti i giorni.</li>
+      <li>Un account amministratore separato, con password diversa, serve solo per installare programmi.</li>
+      <li>Così un allegato malevolo aperto per errore ha molti meno poteri sul sistema.</li>
+    </ul></div>
+  <div class="note"><b>Macro di Office:</b> nelle versioni recenti le macro dei file scaricati da Internet sono bloccate in automatico. Non disattivare questo blocco, nemmeno se un "cliente" o un "fornitore" te lo chiede.</div>
+</article>
+
+<!-- 07 -->
+<article class="card" id="s07">
+  <div class="card-h"><span class="n">#07</span><span class="badge blue">TECNICO</span><h3>Rete e accessi</h3><span class="rn">ransom<span>News</span></span></div>
+  <ul>
+    <li><b>Wi-Fi ospiti separata</b> dalla rete dello studio: clienti e visitatori non devono vedere computer e NAS. Quasi tutti i router lo permettono, anche quelli dell'operatore.</li>
+    <li><b>Filtro DNS gratuito:</b> impostando sul router un DNS che blocca i domini malevoli noti, come Quad9 (<span class="code">9.9.9.9</span> e <span class="code">149.112.112.112</span>), si proteggono tutti i dispositivi della rete senza installare nulla.</li>
+    <li>Stampanti, telecamere, centralini e dispositivi "smart" su una <b>rete separata</b>, se il router lo permette.</li>
+    <li>Ognuno accede <b>solo alle cartelle che gli servono</b>: un tirocinante non ha bisogno dell'intero archivio.</li>
+    <li>Gli account di <b>ex dipendenti e collaboratori</b> vanno disattivati il giorno stesso dell'uscita.</li>
+    <li>Tieni un elenco aggiornato di chi ha accesso a cosa, e di tutti i computer e dispositivi dello studio.</li>
+  </ul>
+</article>
+
+<!-- 08 -->
+<article class="card" id="s08">
+  <div class="card-h"><span class="n">#08</span><span class="badge blue">TECNICO</span><h3>Computer e telefoni personali usati per lavoro</h3><span class="rn">ransom<span>News</span></span></div>
+  <p>Negli studi piccoli capita spesso di leggere la posta dal telefono personale o di lavorare dal computer di casa, usato anche dai figli. È uno dei punti deboli più sottovalutati.</p>
+  <ul>
+    <li>Il computer di casa che accede ai dati dello studio deve rispettare le stesse regole: aggiornato, con Defender attivo e un <b>account separato</b> per il lavoro.</li>
+    <li>Niente giochi craccati, "mod" o programmi scaricati da siti non ufficiali su quel computer.</li>
+    <li>Telefoni con <b>blocco schermo</b>, aggiornamenti attivi, app solo dagli store ufficiali e PIN della SIM.</li>
+    <li>Dove possibile, usa la posta e i documenti dello studio da <b>app e servizi ufficiali</b> (Outlook, Gmail, OneDrive), non scaricandoli in cartelle personali.</li>
+    <li>Se un dispositivo personale viene perso o rubato, cambia subito le password degli account dello studio usati da quel dispositivo.</li>
+  </ul>
+</article>
+
+<!-- 09 -->
+<article class="card" id="s09">
+  <div class="card-h"><span class="n">#09</span><span class="badge blue">TECNICO</span><h3>Fornitori e accessi remoti</h3><span class="rn">ransom<span>News</span></span></div>
+  <p>Il tecnico, la software house del gestionale e il fornitore del centralino spesso hanno un accesso remoto ai computer dello studio. Se il loro accesso è debole, diventa la tua porta d'ingresso.</p>
+  <ul>
+    <li>Chiedi <b>come accedono</b>: con quale programma, con quali credenziali, con verifica in due passaggi o no.</li>
+    <li>Programmi come <b>AnyDesk</b> o <b>TeamViewer</b> non devono restare installati e sempre attivi senza motivo. Se servono, vanno protetti con password robusta e verifica in due passaggi.</li>
+    <li>Chiedi al fornitore del gestionale <b>dove sono i dati</b>, chi fa il backup e in quanto tempo si riparte in caso di attacco.</li>
+    <li>Metti per iscritto, anche in una semplice email, chi è responsabile di backup e aggiornamenti.</li>
+    <li>Individua <b>una persona dello studio</b> che faccia da riferimento per la sicurezza: non serve un esperto, serve qualcuno che controlli che le cose vengano fatte.</li>
+  </ul>
+</article>
+
+<!-- PARTE D -->
+<div class="part" id="parte-d">PARTE D</div>
+<h2>Consigli pratici per tutti i giorni</h2>
+<p class="sub">Le abitudini che fanno davvero la differenza, in ufficio come a casa. Costano zero.</p>
+
+<!-- 10 -->
+<article class="card" id="s10">
+  <div class="card-h"><span class="n">#10</span><span class="badge green">TUTTI</span><h3>Allegati email</h3><span class="rn">ransom<span>News</span></span></div>
+  <div class="step"><div class="step-t"><span class="badge red">ATTENZIONE</span>Allegati inattesi</div>
+    <p>Diffida di qualunque allegato che non aspettavi, <b>anche se arriva da un mittente conosciuto</b>: la casella di un cliente, di un fornitore o di un amico può essere stata violata, e i criminali rispondono a vecchie conversazioni reali per sembrare credibili.</p></div>
+  <div class="step"><div class="step-t"><span class="badge red">DA EVITARE</span>Formati a rischio</div>
+    <ul>
+      <li>Archivi: <span class="code">.zip</span> <span class="code">.rar</span> <span class="code">.7z</span>, soprattutto se protetti da password scritta nella mail.</li>
+      <li>Immagini disco: <span class="code">.iso</span> <span class="code">.img</span> <span class="code">.vhd</span></li>
+      <li>Script e collegamenti: <span class="code">.js</span> <span class="code">.vbs</span> <span class="code">.lnk</span> <span class="code">.exe</span> <span class="code">.scr</span></li>
+      <li>Pagine web allegate: <span class="code">.html</span> <span class="code">.htm</span>, spesso finte pagine di accesso.</li>
+      <li>Documenti Office che chiedono di <b>"Abilitare il contenuto"</b> o le macro: se te lo chiede, <b>chiudilo</b>.</li>
+      <li>PDF con un solo pulsante tipo "Visualizza documento" o "Scarica fattura": portano quasi sempre a un sito esterno.</li>
+    </ul></div>
+  <div class="step"><div class="step-t"><span class="badge green">DA FARE</span>Mostra le estensioni dei file</div>
+    <ol>
+      <li>In Windows 11 apri <span class="path">Esplora file → Visualizza → Mostra → Estensioni nomi file</span> (in Windows 10: <span class="path">Visualizza → Estensioni nomi file</span>).</li>
+      <li>Così un file chiamato <span class="code">fattura.pdf.exe</span> si riconosce subito per quello che è.</li>
+    </ol></div>
+  <div class="note"><b>Nel dubbio, telefona al mittente</b> usando un numero che hai già in rubrica, non quello scritto nella mail. Trenta secondi di telefonata costano meno di una settimana di computer fermi.</div>
+</article>
+
+<!-- 11 -->
+<article class="card" id="s11">
+  <div class="card-h"><span class="n">#11</span><span class="badge green">TUTTI</span><h3>Link, mittenti, PEC e IBAN</h3><span class="rn">ransom<span>News</span></span></div>
+  <ul>
+    <li><b>Passa il mouse sul link</b> prima di cliccare (sul telefono, tienilo premuto) e guarda il dominio reale: <span class="code">poste-italiane.verifica-account.com</span> non è Poste Italiane. Conta la parte subito prima di <span class="code">.com</span>, <span class="code">.it</span> e simili.</li>
+    <li>Controlla l'<b>indirizzo vero</b> del mittente, non solo il nome visualizzato.</li>
+    <li>Diffida dell'<b>urgenza</b>: "entro 24 ore", "account sospeso", "ultimo avviso", "pacco in giacenza", "multa non pagata" sono le leve classiche.</li>
+    <li><b>Anche una PEC può essere malevola.</b> La PEC certifica l'invio e la consegna, non la buona fede di chi scrive: valgono le stesse regole delle email normali.</li>
+    <li><b>Cambio IBAN:</b> nessun cambio di coordinate bancarie di un fornitore, di un cliente o del padrone di casa si accetta via email o messaggio senza una <b>conferma telefonica</b> a un numero già noto.</li>
+    <li>Non inserire mai le credenziali in una pagina aperta da un link: per accedere, digita tu l'indirizzo o usa il segnalibro o l'app ufficiale.</li>
+  </ul>
+</article>
+
+<!-- 12 -->
+<article class="card" id="s12">
+  <div class="card-h"><span class="n">#12</span><span class="badge green">TUTTI</span><h3>Software, chiavette e telefonate</h3><span class="rn">ransom<span>News</span></span></div>
+  <div class="step"><div class="step-t"><span class="badge blue">SOFTWARE</span>Solo da fonti ufficiali</div>
+    <ul>
+      <li>Scarica i programmi solo dal <b>sito ufficiale</b> del produttore o dallo store. Attenzione agli <b>annunci sponsorizzati</b> in cima ai risultati dei motori di ricerca: vengono usati per distribuire falsi installer di AnyDesk, Zoom, lettori PDF e simili.</li>
+      <li>Niente <b>software o giochi craccati</b> e niente "attivatori" di Windows o Office: sono uno dei vettori più comuni di malware che ruba le password.</li>
+      <li>Non installare estensioni del browser senza un motivo preciso, e diffida dei programmi "pulisci PC" o "velocizza computer".</li>
+    </ul></div>
+  <div class="step"><div class="step-t"><span class="badge blue">USB</span>Chiavette e dispositivi</div>
+    <ul>
+      <li>Non collegare chiavette di cui non conosci l'origine, nemmeno quelle "dimenticate" o ricevute come gadget.</li>
+      <li>Non ricaricare il telefono personale collegandolo via USB ai computer dello studio.</li>
+    </ul></div>
+  <div class="step"><div class="step-t"><span class="badge red">TRUFFA</span>Il finto tecnico al telefono</div>
+    <ul>
+      <li>Nessun tecnico vero, di Microsoft, della banca o dell'operatore, ti chiama per farti installare un programma di controllo remoto. Se succede, <b>riattacca</b>.</li>
+      <li>Un SMS o un messaggio WhatsApp che sembra del tuo tecnico, della banca o di un familiare con "un nuovo numero" va verificato con una chiamata al numero che conosci.</li>
+    </ul></div>
+</article>
+
+<!-- 13 -->
+<article class="card" id="s13">
+  <div class="card-h"><span class="n">#13</span><span class="badge green">TUTTI</span><h3>Abitudini d'ufficio e di casa</h3><span class="rn">ransom<span>News</span></span></div>
+  <ul>
+    <li><b>Blocca lo schermo</b> ogni volta che ti alzi: <span class="code">Win + L</span> su Windows, <span class="code">Ctrl + Cmd + Q</span> su Mac.</li>
+    <li>La sera spegni i computer che non servono: una macchina spenta non può essere cifrata.</li>
+    <li>Non salvare password in file di testo, fogli Excel o post-it.</li>
+    <li>Non usare l'email dello studio per iscriverti a siti personali, newsletter o servizi non di lavoro, e viceversa.</li>
+    <li>Non portare a casa archivi dello studio su chiavette o account personali.</li>
+    <li>Se hai cliccato qualcosa di sospetto, <b>dillo subito</b> al tecnico o al titolare. Segnalare in fretta non è una colpa: nascondere l'errore è ciò che trasforma un incidente in un disastro.</li>
+  </ul>
+</article>
+
+<div class="oneline">
+  <div class="kicker">La regola d'oro da appendere in ufficio e a casa</div>
+  <p>Se una mail, un messaggio o una telefonata ti mette fretta, ti chiede soldi, password, codici o di aprire qualcosa: fermati e verifica con un altro canale.</p>
+</div>
+
+<!-- PARTE E -->
+<div class="part" id="parte-e">PARTE E</div>
+<h2>Per il cittadino: casa e famiglia</h2>
+<p class="sub">Le stesse idee, adattate al computer e al telefono di casa. Quasi tutto si può fare gratis: al massimo serve un disco esterno.</p>
+
+<!-- 14 -->
+<article class="card" id="s14">
+  <div class="card-h"><span class="n">#14</span><span class="badge green">PRIVATI</span><h3>Il backup di casa</h3><span class="rn">ransom<span>News</span></span></div>
+  <p>Foto dei figli, documenti, dichiarazioni dei redditi, ricordi: per un privato la perdita più dolorosa non è il computer, sono i file. Il backup è la protezione numero uno anche a casa.</p>
+  <div class="step"><div class="step-t"><span class="badge blue">PASSO 1</span>Un disco esterno</div>
+    <ul>
+      <li><b>Windows:</b> usa <b>Cronologia file</b> verso un disco esterno. L'app <b>Backup di Windows</b> salva invece su OneDrive: è comoda, ma non sostituisce il disco.</li>
+      <li><b>Mac:</b> usa <b>Time Machine</b> verso un disco esterno.</li>
+      <li>Collega il disco per il backup, ad esempio una volta a settimana, e poi <b>staccalo</b>. Un disco sempre collegato viene cifrato insieme al resto.</li>
+    </ul></div>
+  <div class="step"><div class="step-t"><span class="badge blue">PASSO 2</span>Telefono e foto</div>
+    <ul>
+      <li>Attiva il backup del telefono su <b>iCloud</b> (iPhone) o su <b>Google</b> (Android).</li>
+      <li>Ogni tanto copia le foto più importanti anche sul disco esterno: un account cloud può essere bloccato o violato.</li>
+    </ul></div>
+  <div class="step"><div class="step-t"><span class="badge blue">PASSO 3</span>Prova a recuperare un file</div>
+    <p>Una volta ogni qualche mese, prova a ripristinare una foto o un documento dal backup. Se non ci riesci adesso, non ci riuscirai nemmeno il giorno in cui servirà.</p></div>
+</article>
+
+<!-- 15 -->
+<article class="card" id="s15">
+  <div class="card-h"><span class="n">#15</span><span class="badge green">PRIVATI</span><h3>Account e password</h3><span class="rn">ransom<span>News</span></span></div>
+  <ol>
+    <li>Metti al sicuro per prima l'<b>email principale</b>: da lì si reimpostano le password di tutto il resto.</li>
+    <li>Attiva la <b>verifica in due passaggi</b> su email, account Google o Apple, social, Amazon, PayPal, con un'app di autenticazione o le <b>passkey</b> dove disponibili.</li>
+    <li>Usa una <b>password diversa per ogni servizio</b>, salvata in un password manager gratuito (Bitwarden, Proton Pass o quello integrato in iPhone, Android o nel browser).</li>
+    <li>Controlla su <a href="https://haveibeenpwned.com" target="_blank" rel="noopener">haveibeenpwned.com</a> se la tua email compare in fughe di dati: se sì, cambia subito la password di quei servizi e di tutti quelli dove l'avevi riutilizzata.</li>
+    <li>Attiva la <b>verifica in due passaggi di WhatsApp</b> (<span class="path">Impostazioni → Account → Verifica in due passaggi</span>) e il <b>PIN della SIM</b>.</li>
+    <li>Non comunicare mai a nessuno un <b>codice ricevuto via SMS o email</b>: nessuna banca, corriere o assistenza te lo chiederà mai per telefono o in chat. L'unica eccezione è il codice di consegna di un pacco, da dire solo al corriere che hai davanti.</li>
+  </ol>
+</article>
+
+<!-- 16 -->
+<article class="card" id="s16">
+  <div class="card-h"><span class="n">#16</span><span class="badge green">PRIVATI</span><h3>Computer e telefono</h3><span class="rn">ransom<span>News</span></span></div>
+  <ul>
+    <li><b>Aggiornamenti automatici</b> attivi su computer, telefono, tablet e browser. Se il telefono non riceve più aggiornamenti di sicurezza da anni, non usarlo per banca e posta.</li>
+    <li><b>Windows 10:</b> se lo usi ancora, iscriviti al programma <b>ESU</b> da <span class="path">Impostazioni → Aggiornamento e sicurezza → Windows Update</span>. Nello Spazio economico europeo è gratuito se resti connesso al computer con un account Microsoft e, dopo la proroga, copre i dispositivi personali fino a <b>ottobre 2027</b>. Nel frattempo valuta il passaggio a Windows 11 o a un computer nuovo.</li>
+    <li><b>Microsoft Defender</b>, già incluso in Windows, è sufficiente per la maggior parte delle persone. Diffida di finti antivirus, "pulitori" e avvisi che ti spingono a comprarne uno.</li>
+    <li>Usa un <b>account utente standard</b> per l'uso quotidiano e quello da amministratore solo per installare programmi.</li>
+    <li>Installa app <b>solo dagli store ufficiali</b> (App Store, Google Play) e programmi solo dai siti ufficiali. Niente giochi, film o programmi craccati.</li>
+    <li>Sul telefono attiva il <b>blocco schermo</b> e nascondi l'anteprima dei messaggi sulla schermata di blocco.</li>
+  </ul>
+</article>
+
+<!-- 17 -->
+<article class="card" id="s17">
+  <div class="card-h"><span class="n">#17</span><span class="badge green">PRIVATI</span><h3>Router, rete di casa e famiglia</h3><span class="rn">ransom<span>News</span></span></div>
+  <div class="step"><div class="step-t"><span class="badge blue">ROUTER</span>Dieci minuti, una volta</div>
+    <ul>
+      <li>Cambia la <b>password di amministrazione</b> del router se è ancora quella stampata sotto l'apparecchio.</li>
+      <li>Usa la protezione <b>WPA2</b> o, meglio, <b>WPA3</b> per il Wi-Fi, con una password lunga.</li>
+      <li>Aggiorna il <b>firmware</b> e disattiva <b>UPnP</b> e la gestione remota, se non ti servono.</li>
+      <li>Metti TV, telecamere, prese smart e ospiti sulla <b>rete ospiti</b>.</li>
+      <li>Se il router lo permette, imposta un <b>DNS con filtro gratuito</b> come Quad9 (<span class="code">9.9.9.9</span>).</li>
+    </ul></div>
+  <div class="step"><div class="step-t"><span class="badge blue">FAMIGLIA</span>Proteggere anche gli altri</div>
+    <ul>
+      <li><b>Un account per ciascuno</b> sul computer di casa: i figli non devono usare l'account con cui si accede a banca e posta.</li>
+      <li>Spiega ai <b>genitori anziani</b> la regola d'oro: nessuno di serio chiede codici, password o di installare programmi al telefono.</li>
+      <li>Spiega ai <b>ragazzi</b> che giochi gratis, trucchi, "mod" e programmi per scaricare film sono il modo più comune per farsi rubare gli account.</li>
+      <li>Concordate in famiglia una <b>parola o una domanda di verifica</b> per le richieste urgenti di denaro via messaggio o telefono.</li>
+    </ul></div>
+</article>
+
+<!-- 18 -->
+<article class="card" id="s18">
+  <div class="card-h"><span class="n">#18</span><span class="badge red">TRUFFA</span><h3>Il finto blocco del computer</h3><span class="rn">ransom<span>News</span></span></div>
+  <p>Molti privati incontrano un <b>finto ransomware</b>: una pagina del browser a tutto schermo, a volte con suoni e voce, che dice che il computer è bloccato o infettato, oppure un falso avviso della Polizia o di Microsoft. Ti invita a chiamare un numero o a pagare una "multa". <b>I file non sono cifrati</b>: è solo una pagina web.</p>
+  <div class="step"><div class="step-t"><span class="badge green">COSA FARE</span>Uscire dalla pagina</div>
+    <ol>
+      <li><b>Non chiamare il numero</b>, non pagare e non installare nulla.</li>
+      <li>Chiudi il browser: su Windows <span class="code">Alt + F4</span>, oppure <span class="code">Ctrl + Maiusc + Esc</span> per aprire Gestione attività e chiudere il browser. Su Mac <span class="code">Cmd + Opzione + Esc</span>.</li>
+      <li>Alla riapertura, se il browser propone di <b>ripristinare le schede</b>, rifiuta.</li>
+      <li>Se hai già chiamato e hai fatto installare un programma o dato dati bancari: scollega il computer da Internet, chiama la banca e segui la <a href="#parte-f">Parte F</a>.</li>
+    </ol></div>
+  <div class="note"><b>Email di ricatto:</b> anche le email che dicono "ho preso il controllo della tua webcam" o "ho i tuoi video" e chiedono un pagamento in criptovalute sono quasi sempre false, inviate a migliaia di persone. Non rispondere e non pagare. Se contengono una tua vecchia password, cambiala ovunque l'avevi usata.</div>
+</article>
+
+<!-- PARTE F -->
+<div class="part" id="parte-f">PARTE F</div>
+<h2>Segnali d'allarme e primi minuti</h2>
+<p class="sub">Riconoscere un attacco in corso e fare le mosse giuste, nell'ordine giusto. Vale per lo studio e per casa.</p>
+
+<h3 class="lbl">I segnali da non ignorare</h3>
+<div class="signals">
+  <div class="signal"><b>FILE STRANI</b><span>Nomi o estensioni sconosciute, file che non si aprono più.</span></div>
+  <div class="signal"><b>RICHIESTA DI RISCATTO</b><span>File tipo README, RESTORE_FILES, HOW_TO_DECRYPT nelle cartelle.</span></div>
+  <div class="signal"><b>COMPUTER LENTI</b><span>Rallentamenti improvvisi, ventole al massimo, disco sempre attivo.</span></div>
+  <div class="signal"><b>ANTIVIRUS SPENTO</b><span>Protezione disattivata da sola o avvisi insoliti.</span></div>
+  <div class="signal"><b>ACCESSI ANOMALI</b><span>Avvisi di accesso da luoghi sconosciuti, regole di posta mai create, email inviate che non hai scritto.</span></div>
+  <div class="signal"><b>BACKUP FALLITI</b><span>Backup che non partono o archivi spariti all'improvviso.</span></div>
+</div>
+
+<div class="card emergenza">
+  <div class="card-h"><span class="badge red">SUBITO</span><h3>Cosa fare nei primi minuti</h3><span class="rn">ransom<span>News</span></span></div>
+  <div class="step"><div class="step-t"><span class="badge red">PASSO 1</span>Isola, non spegnere</div>
+    <ol>
+      <li><b>Stacca il cavo di rete</b> e <b>disattiva il Wi-Fi</b> del computer colpito.</li>
+      <li><b>Non spegnerlo</b>: in memoria ci sono tracce utili all'analisi e, a volte, alla decifratura.</li>
+      <li>Se i computer colpiti sono più di uno, scollega il NAS e il router da Internet.</li>
+      <li><b>Scollega subito i dischi di backup</b> eventualmente collegati.</li>
+    </ol></div>
+  <div class="step"><div class="step-t"><span class="badge red">PASSO 2</span>Chiedi aiuto</div>
+    <ol>
+      <li><b>Studio:</b> il tuo tecnico o fornitore IT e, se ce l'hai, l'<b>assicurazione cyber</b>, che spesso mette a disposizione una squadra di risposta e va avvisata subito.</li>
+      <li><b>Privato:</b> una persona di fiducia esperta o un tecnico. Evita i "servizi di recupero dati" trovati in rete che promettono di decifrare tutto: alcuni trattano semplicemente con i criminali, a caro prezzo.</li>
+    </ol></div>
+  <div class="step"><div class="step-t"><span class="badge red">PASSO 3</span>Documenta</div>
+    <ol>
+      <li>Fotografa con il telefono la richiesta di riscatto e i messaggi sullo schermo.</li>
+      <li>Annota l'ora in cui te ne sei accorto e cosa stavi facendo.</li>
+    </ol></div>
+  <div class="step"><div class="step-t"><span class="badge green">PASSO 4</span>Controlla se esiste una chiave gratuita</div>
+    <ol>
+      <li>Da un <b>altro dispositivo</b> vai su <a href="https://www.nomoreransom.org/it/" target="_blank" rel="noopener">nomoreransom.org</a>, il progetto di Europol, Polizia di Stato e aziende di sicurezza.</li>
+      <li>Usa la funzione <b>Crypto Sheriff</b>: carichi due file cifrati e la richiesta di riscatto, e ti dice se esiste uno strumento gratuito di decifratura.</li>
+      <li>Per i ransomware più recenti spesso lo strumento non c'è, ma controllare costa pochi minuti.</li>
+    </ol></div>
+  <div class="step"><div class="step-t"><span class="badge blue">PASSO 5</span>Dopo il ripristino</div>
+    <ol>
+      <li>Ripristina dal backup solo quando il tecnico ha confermato che i computer sono puliti, o dopo averli reinstallati.</li>
+      <li>Da un dispositivo pulito <b>cambia le password</b>, a partire dall'email principale, e controlla la verifica in due passaggi.</li>
+      <li>Avvisa banca e contatti se potrebbero ricevere messaggi falsi a tuo nome.</li>
+    </ol></div>
+  <div class="step"><div class="step-t"><span class="badge red">DA EVITARE</span>Gli errori più comuni</div>
+    <ul>
+      <li><b>Non contattare i criminali</b> da solo e non cliccare i link della richiesta di riscatto.</li>
+      <li>Non pagare: il pagamento non garantisce né la decifratura né la cancellazione dei dati rubati, e finanzia il prossimo attacco.</li>
+      <li>Non cancellare i file cifrati e non reinstallare subito tutto: si perdono le prove e, a volte, la possibilità di un recupero futuro, se uscirà uno strumento gratuito.</li>
+      <li>Non ricollegare i backup finché la rete non è stata ripulita.</li>
+    </ul></div>
+</div>
+
+<!-- PARTE G -->
+<div class="part" id="parte-g">PARTE G</div>
+<h2>Il piano per il giorno peggiore e gli obblighi</h2>
+<p class="sub">Da preparare oggi e conservare stampato, perché quel giorno i computer non funzioneranno.</p>
+
+<div class="grid2">
+  <div class="box"><h3 class="t4">Chi chiamare</h3><ul>
+    <li>Tecnico o fornitore IT, con un numero di cellulare.</li>
+    <li>Assicurazione cyber e numero di polizza.</li>
+    <li>Legale o consulente privacy (DPO, se nominato).</li>
+    <li>Fornitore del gestionale e della posta.</li>
+    <li>Banca, per bloccare pagamenti sospetti.</li></ul></div>
+  <div class="box"><h3 class="t4">Cosa tenere a portata di mano</h3><ul>
+    <li>Elenco di computer, NAS e servizi in cloud dello studio.</li>
+    <li>Dove si trovano i backup offline e come si ripristinano.</li>
+    <li>Credenziali di emergenza in busta chiusa o in cassaforte.</li>
+    <li>Contatti dei clienti principali da avvisare.</li></ul></div>
+</div>
+
+<div class="card">
+  <div class="card-h"><span class="badge blue">OBBLIGHI</span><h3>Le comunicazioni da fare</h3><span class="rn">ransom<span>News</span></span></div>
+  <div class="step"><div class="step-t"><span class="badge blue">GARANTE</span>Notifica di violazione dei dati personali (studi)</div>
+    <p>Se l'attacco coinvolge dati personali (per uno studio professionale succede quasi sempre), il GDPR prevede la <b>notifica al Garante per la protezione dei dati personali entro 72 ore</b> dal momento in cui ne vieni a conoscenza, salvo che sia improbabile un rischio per le persone. La procedura si fa online dal sito <a href="https://www.garanteprivacy.it" target="_blank" rel="noopener">www.garanteprivacy.it</a>. Se il rischio per le persone è elevato, vanno informati anche i <b>clienti interessati</b>. Documenta comunque l'accaduto, anche se decidi che la notifica non è necessaria. Questo obbligo riguarda chi tratta dati per lavoro, non il privato per i propri dati.</p></div>
+  <div class="step"><div class="step-t"><span class="badge blue">DENUNCIA</span>Polizia Postale (tutti)</div>
+    <p>Presenta denuncia alla Polizia Postale (<a href="https://www.commissariatodips.it" target="_blank" rel="noopener">www.commissariatodips.it</a>) o in questura. La denuncia serve anche per l'assicurazione e la banca, e documenta che sei vittima del reato.</p></div>
+  <div class="step"><div class="step-t"><span class="badge blue">ACN</span>CSIRT Italia e normativa NIS2</div>
+    <p>Gli obblighi di notifica al <b>CSIRT Italia</b> dell'Agenzia per la Cybersicurezza Nazionale (<a href="https://www.acn.gov.it" target="_blank" rel="noopener">www.acn.gov.it</a>) riguardano i soggetti NIS2 e pochi altri. Le micro e piccole imprese, e quindi quasi tutti gli studi professionali, di regola ne sono escluse, salvo casi particolari. La segnalazione resta comunque possibile su base volontaria e aiuta a ricevere indicazioni e a proteggere altri.</p></div>
+  <div class="step"><div class="step-t"><span class="badge blue">ORDINE</span>Il tuo ordine professionale (studi)</div>
+    <p>Verifica se il tuo ordine o la tua cassa prevede indicazioni specifiche, in particolare sul segreto professionale e sulla comunicazione ai clienti.</p></div>
+  <div class="note"><b>Assicurazione cyber:</b> se la valuti, leggi con attenzione cosa copre (ripristino, consulenza forense, spese legali, fermo attività) e quali requisiti impone, come backup e verifica in due passaggi. Un'assicurazione non sostituisce le difese: senza di esse spesso non paga.</div>
+</div>
+
+<!-- PARTE H -->
+<div class="part" id="parte-h">PARTE H</div>
+<h2>Le checklist</h2>
+<p class="sub">Da stampare e spuntare. Se tempo e budget sono limitati, segui l'ordine.</p>
+
+<div class="box">
+  <h3>Studio: le cinque priorità</h3>
+  <ol>
+    <li><b>Backup offline o immutabile</b>, con ripristino provato (<a href="#s01">#01</a>).</li>
+    <li><b>Verifica in due passaggi</b> sulla posta e sugli accessi remoti (<a href="#s03">#03</a>, <a href="#s04">#04</a>).</li>
+    <li><b>Chiudere</b> Desktop Remoto, NAS e porte esposte su Internet (<a href="#s02">#02</a>).</li>
+    <li><b>Aggiornamenti automatici</b> e protezione dei computer, dal Defender incluso fino all'EDR (<a href="#s05">#05</a>, <a href="#s06">#06</a>).</li>
+    <li><b>Formazione</b> breve e ricorrente di tutto lo studio sulla <a href="#parte-d">Parte D</a>.</li>
+  </ol>
+</div>
+
+<div class="grid2">
+  <div class="box"><h4>Studio: da fare una volta</h4><ul>
+    <li>Account utente standard per tutti, admin separato.</li>
+    <li>Wi-Fi ospiti separata e filtro DNS sul router.</li>
+    <li>Password manager per lo studio.</li>
+    <li>Estensioni dei file visibili su ogni computer.</li>
+    <li>Security defaults o verifica obbligatoria sulla posta; SPF, DKIM e DMARC sul dominio.</li>
+    <li>Revisione degli accessi remoti dei fornitori.</li>
+    <li>Regole per computer e telefoni personali usati per lavoro.</li>
+    <li>Una persona di riferimento per la sicurezza.</li>
+    <li>Piano per il giorno peggiore stampato (<a href="#parte-g">Parte G</a>).</li></ul></div>
+  <div class="box"><h4>Studio: da ripetere</h4><ul>
+    <li><b>Ogni settimana:</b> controllare che i backup siano andati a buon fine e ruotare il disco offline.</li>
+    <li><b>Ogni mese:</b> verificare aggiornamenti di router, NAS e firewall.</li>
+    <li><b>Ogni tre mesi:</b> provare un ripristino dai backup.</li>
+    <li><b>Ogni sei mesi:</b> ripassare la Parte D con tutto lo studio e rivedere chi ha accesso a cosa.</li>
+    <li><b>A ogni uscita:</b> disattivare subito gli account di chi lascia lo studio.</li></ul></div>
+</div>
+
+<div class="grid2">
+  <div class="box"><h4>Privati: da fare una volta</h4><ul>
+    <li>Backup su disco esterno e backup del telefono attivi (<a href="#s14">#14</a>).</li>
+    <li>Verifica in due passaggi sull'email principale e sugli account importanti (<a href="#s15">#15</a>).</li>
+    <li>Password manager e password diverse per ogni servizio.</li>
+    <li>Controllo su Have I Been Pwned.</li>
+    <li>Aggiornamenti automatici; Windows 10 iscritto a ESU o sostituito (<a href="#s16">#16</a>).</li>
+    <li>Password del router cambiata, rete ospiti e un account per ogni familiare (<a href="#s17">#17</a>).</li>
+    <li>Verifica in due passaggi di WhatsApp e PIN della SIM.</li></ul></div>
+  <div class="box"><h4>Privati: da ripetere</h4><ul>
+    <li><b>Ogni settimana:</b> collegare il disco, fare il backup, staccarlo.</li>
+    <li><b>Ogni tre mesi:</b> recuperare un file di prova dal backup.</li>
+    <li><b>Ogni sei mesi:</b> controllare gli aggiornamenti del router e ripassare la regola d'oro con la famiglia.</li>
+    <li><b>Quando cambi telefono:</b> trasferire app di autenticazione e codici di recupero prima di cancellare il vecchio.</li></ul></div>
+</div>
+
+<div class="box">
+  <h3>In sintesi</h3>
+  <ol>
+    <li>Il ransomware entra da password rubate, servizi esposti, allegati e software falso: chiudi queste porte.</li>
+    <li>Tieni sempre almeno una copia dei dati che nessuno può cancellare da remoto: un disco staccato basta per iniziare.</li>
+    <li>Attiva la verifica in due passaggi, a partire dalla posta.</li>
+    <li>Diffida di allegati, link e urgenze: verifica sempre con un altro canale.</li>
+    <li>Parti da ciò che costa zero: è già la parte più importante.</li>
+    <li>Se succede: isola, non spegnere, chiedi aiuto, controlla No More Ransom, non pagare, denuncia; per gli studi, valuta la notifica al Garante entro 72 ore.</li>
+  </ol>
+</div>
+
+<footer>
+  <div class="l">© ransomNews<span>|</span><a href="https://ransomnews.online/ethics.html">ethics</a><span>|</span><a href="https://paranoi.ca/">ThreeSeep Collective</a></div>
+  <div>Aggiornato al 17/12/2026</div>
+</footer>
+</main>
+
+<a class="top" href="#top" aria-label="Torna su">↑</a>
+</body>
+</html>
