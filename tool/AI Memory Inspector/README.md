@@ -1,5 +1,7 @@
 # AI Memory Inspector
 
+A local tool that scans AI memory files and conversation exports for possible secrets, personal data, and sensitive instructions without modifying them.
+
 **Coltellino / ransomNews** · v0.1.0 · GPL-3.0-only
 
 **Author:** eth (signorina37)  
