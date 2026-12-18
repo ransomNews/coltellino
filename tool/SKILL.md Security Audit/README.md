@@ -1,5 +1,7 @@
 # SKILL.md Security Audit
 
+An offline scanner for agent skill files that flags risky instructions, sensitive paths, unsafe commands, and potential data disclosure.
+
 **Coltellino / ransomNews** · v0.1.0 · GPL-3.0-only
 
 **Author:** eth (signorina37)  
