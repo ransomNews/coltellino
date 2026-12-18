@@ -1,5 +1,7 @@
 # URL Detox
 
+A local tool that removes common tracking parameters from URLs without opening links, while preserving useful parameters and possible signed URLs.
+
 **Coltellino / ransomNews** · v0.1.0 · GPL-3.0-only
 
 **Author:** eth (signorina37)  
