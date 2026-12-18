@@ -1,5 +1,7 @@
 # MCP Audit Tool
 
+A read-only auditor for MCP server configurations that flags possible exposed credentials, risky commands, broad permissions, and insecure connections.
+
 **Coltellino / ransomNews** · v0.1.0 · GPL-3.0-only
 
 **Author:** eth (signorina37)  
