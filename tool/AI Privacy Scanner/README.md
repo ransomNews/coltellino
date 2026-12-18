@@ -1,5 +1,7 @@
 # AI Privacy Scanner
 
+An offline scanner that identifies possible credentials and personal data in text before you share it with an AI assistant, with optional redaction.
+
 **Coltellino / ransomNews** · v0.1.0 · GPL-3.0-only
 
 **Author:** eth (signorina37)  
